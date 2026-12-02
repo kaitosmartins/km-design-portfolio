@@ -207,7 +207,7 @@
 
     .top-nav {
       display: flex;
-      gap: clamp(18px, 2.4vw, 32px);
+      gap: clamp(14px, 2vw, 28px);
     }
 
     .top-nav a {
@@ -851,6 +851,179 @@
       color: var(--blue);
     }
 
+    /* ================= QUEM SOU EU ================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: start;
+    }
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--line-dark);
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .about-photo-box {
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 25%, #1e293b 0%, var(--dark) 82%);
+      padding: 18px 18px 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      overflow: hidden;
+      min-height: 250px;
+    }
+
+    .about-photo-box img {
+      max-height: 250px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .about-meta-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .about-meta-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--line-dark);
+    }
+
+    .about-meta-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .about-meta-list span:first-child {
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .about-meta-list span:last-child {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .about-story {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .about-story h3 {
+      font-size: clamp(24px, 2vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .about-story p {
+      font-size: clamp(15.5px, 1.12vw, 17px);
+      color: var(--ink-muted);
+    }
+
+    .about-pillars {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .about-pillar {
+      background: var(--surface);
+      border: 1px solid var(--line-dark);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .about-pillar strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .about-pillar span {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    /* ================= FAQ ================= */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line-dark);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item[open] {
+      border-color: var(--blue);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: clamp(16px, 1.25vw, 18.5px);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-icon {
+      font-family: 'Space Mono', monospace;
+      font-size: 16px;
+      color: var(--blue);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      padding: 0 24px 22px;
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      border-top: 1px dashed var(--line-dark);
+      padding-top: 14px;
+      max-width: 960px;
+    }
+
     .cta-section {
       background: var(--dark);
       color: #ffffff;
@@ -948,7 +1121,7 @@
       color: #e2e8f0;
     }
 
-    /* Gatilho discreto de voltar ao topo no final da página */
+    /* Gatilho discreto de voltar ao topo quando próximo ao final da página */
     .back-to-top {
       position: fixed;
       right: clamp(16px, 3vw, 32px);
@@ -986,8 +1159,13 @@
     }
 
     @media (max-width: 960px) {
-      .metrics-grid {
+      .metrics-grid,
+      .about-pillars {
         grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -1000,7 +1178,8 @@
       .section-title-row,
       .step-row,
       .cta-box,
-      .projects-list {
+      .projects-list,
+      .about-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1026,7 +1205,8 @@
     }
 
     @media (max-width: 560px) {
-      .metrics-grid {
+      .metrics-grid,
+      .about-pillars {
         grid-template-columns: 1fr;
       }
     }
@@ -1051,6 +1231,8 @@
         <a href="#confianca">Confiança</a>
         <a href="#abordagem">Como trabalho</a>
         <a href="#projetos">Projetos</a>
+        <a href="#sobre">Quem sou eu</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
       <a href="#contato" class="hire-link">
@@ -1126,7 +1308,7 @@
       <a href="#projetos" class="strip-item">EASY BIKE</a>
       <a href="#projetos" class="strip-item">FLUXO VIVO</a>
       <a href="#projetos" class="strip-item">TRAJETO SEGURO</a>
-      <a href="#confianca" class="strip-item">ILHABELA · SÃO SEBASTIÃO · CARAGUÁ · UBATUBA</a>
+      <a href="#sobre" class="strip-item">ILHABELA · SÃO SEBASTIÃO · CARAGUÁ · UBATUBA</a>
     </div>
   </header>
 
@@ -1321,13 +1503,146 @@
         </div>
       </div>
     </section>
+
+    <section class="section-block" id="sobre">
+      <div class="container">
+        <span class="kicker">// 03 · QUEM SOU EU</span>
+        <div class="section-title-row">
+          <h2>DESIGN COM PÉ NO CHÃO E FOCO NO QUE FUNCIONA.</h2>
+          <p>
+            Sou Kaíto Martins, designer UX/UI e desenvolvedor front-end por trás da KM Design — unindo olhar de produto, organização visual e entrega leve.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <aside class="about-card reveal">
+            <div class="about-photo-box">
+              <img
+                src="./sobre-eu.png"
+                alt="Retrato de Kaíto Martins, fundador da KM Design"
+                loading="lazy"
+                decoding="async"
+                onerror="if (!this.dataset.triedFallback) { this.dataset.triedFallback = '1'; this.src = './sobre-eu'; }"
+              />
+            </div>
+            <ul class="about-meta-list">
+              <li>
+                <span>Nome</span>
+                <span>Kaíto Martins</span>
+              </li>
+              <li>
+                <span>Estúdio</span>
+                <span>KM Design</span>
+              </li>
+              <li>
+                <span>Base</span>
+                <span>Ilhabela · Litoral Norte</span>
+              </li>
+              <li>
+                <span>Atendimento</span>
+                <span>Presencial &amp; Remoto</span>
+              </li>
+            </ul>
+          </aside>
+
+          <div class="about-story reveal">
+            <h3>Construo páginas e interfaces para serem entendidas de primeira — no celular ou no computador.</h3>
+            <p>
+              Na KM Design, trabalho para que negócios locais, profissionais liberais e projetos digitais tenham presença online clara, rápida e sem enfeite que atrapalha a leitura. Em vez de entregar apenas uma tela bonita solta, penso na jornada completa: o que o visitante precisa ler primeiro, como ele ganha confiança e qual caminho leva ao contato.
+            </p>
+            <p>
+              Vivendo e atuando em Ilhabela e no Litoral Norte — além de colaborar em frentes remotas de UX e produto — sei bem o quanto a experiência no mobile pesa na decisão de quem está buscando um serviço agora. Por isso, priorizo hierarquia limpa, componentes consistentes e código enxuto.
+            </p>
+
+            <div class="about-pillars">
+              <div class="about-pillar">
+                <strong>Clareza antes do excesso</strong>
+                <span>Informação no lugar certo para o cliente decidir sem se perder.</span>
+              </div>
+              <div class="about-pillar">
+                <strong>Sistemas reutilizáveis</strong>
+                <span>Base visual organizada para crescer sem remendos.</span>
+              </div>
+              <div class="about-pillar">
+                <strong>Parceria direta</strong>
+                <span>Comunicação transparente, objetiva e sem rodeios.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="faq">
+      <div class="container">
+        <span class="kicker">// 04 · PERGUNTAS FREQUENTES</span>
+        <div class="section-title-row">
+          <h2>DÚVIDAS COMUNS ANTES DE CHAMAR.</h2>
+          <p>
+            Respostas diretas sobre escopo, região de atendimento, prazos e como começamos uma conversa.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary>
+              <span>Você atende apenas em Ilhabela ou também em outras cidades e remoto?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Atendo negócios locais e profissionais em Ilhabela e em todo o Litoral Norte (São Sebastião, Caraguatatuba e Ubatuba), além de projetos de UX/UI, Design Systems e web de forma remota.
+            </p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>Qual tipo de projeto você faz com mais frequência?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Landing pages e sites rápidos focados em conversão para serviços locais e profissionais liberais, além de redesign de interfaces, prototipagem, Design Systems e front-end responsivo para produtos digitais.
+            </p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>Como funciona o início do projeto pelo WhatsApp?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Você me conta rapidamente o que faz hoje, qual é o principal gargalo (pouco contato, site desatualizado, fluxo confuso no celular) e o seu objetivo. A partir disso, alinhamos escopo, etapas e proposta sem complicação.
+            </p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>O site vai funcionar bem no celular e carregar rápido?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Sim. A construção prioriza abordagem mobile-first, boa legibilidade, estrutura enxuta e cuidado com performance para não pesar na abertura em conexões móveis.
+            </p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>Você ajuda também na organização visual da marca ou só no site?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">
+              Posso estruturar tanto a página/aplicação quanto os padrões visuais (tipografia, cores, espaçamentos e componentes) para que a marca mantenha consistência do layout ao código.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="cta-section" id="contato">
     <div class="container">
       <div class="cta-box">
         <div>
-          <span class="kicker">// 03 · PRÓXIMO PASSO</span>
+          <span class="kicker">// 05 · PRÓXIMO PASSO</span>
           <h2>PRECISA DE UM SITE QUE CONVERTE OU APOIO EM <em>UX/PRODUTO</em>?</h2>
           <p>
             Me mande uma mensagem no WhatsApp contando o que você tem hoje e o que quer destravar. Conversa direta, sem enrolação, para negócios locais e projetos digitais.
