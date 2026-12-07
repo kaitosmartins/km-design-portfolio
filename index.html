@@ -124,15 +124,18 @@ button,summary,a.btn{min-height:44px}
 .st4{bottom:6%;right:0;transform:rotate(-5deg);animation-delay:-1.2s}
 @media(max-width:919px){.st3{display:none}.hero-visual{margin-top:18px}.bust{width:min(560px,100%,60vh)}}
 @media(max-width:640px){
-  .hero{padding-top:clamp(60px,12vh,86px)}
-  .tape-hero{width:320px;top:16px;left:-118px}
-  .tape-hero .tape-in{font-size:12px;padding:5px 0}
+  .hero{padding-top:clamp(16px,3vh,26px);padding-bottom:clamp(36px,6vh,56px)}
+  .hero h1{margin-top:10px}
+  .tape-hero{display:none}
   .avail{font-size:11px;padding:7px 11px;letter-spacing:.03em}
   .hero-ctas{flex-direction:column;align-items:stretch}
   .hero-ctas .btn{width:100%}
-  .st2{right:8px}
-  .st4{right:6px}
-  .cursor-big{width:48px;right:2%}
+  .hero-visual{margin-top:10px}
+  .st1{top:12%;left:8%}
+  .st2{top:0;right:8px}
+  .st4{bottom:12%;right:6px}
+  .cursor-big{display:none}
+  .wa-float{right:12px;bottom:12px;padding:10px 14px;font-size:13px}
 }
 .cursor-big{position:absolute;z-index:4;width:64px;top:34%;right:6%;animation:cursorMove 4.5s ease-in-out infinite;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.3))}
 @keyframes cursorMove{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-16px,12px) rotate(-8deg)}}
